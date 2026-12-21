@@ -92,30 +92,82 @@
       .sleigh-flyby {
         position: fixed;
         z-index: 6;
-        top: 8px;
+        top: 0;
         left: 0;
         width: clamp(280px, 38vw, 430px);
         color: rgba(1, 8, 18, .82);
         pointer-events: none;
         filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .55));
-        animation: sleigh-flyby 24s linear forwards;
+        opacity: 0;
+        animation: sleigh-flyby 18s ease-in-out .45s 1 forwards;
       }
 
       .sleigh-flyby svg {
         display: block;
         width: 100%;
         overflow: visible;
-        animation: sleigh-bob 1.8s ease-in-out 13 alternate both;
+        animation: sleigh-bob 1.8s ease-in-out .45s 9 alternate both;
       }
 
       @keyframes sleigh-flyby {
-        from { transform: translateX(-105%); }
-        to { transform: translateX(calc(100vw + 105%)); }
+        0% {
+          opacity: 0;
+          transform: translate3d(110vw, 100vh, 0);
+        }
+        8%,
+        88% {
+          opacity: .8;
+        }
+        100% {
+          opacity: 0;
+          transform: translate3d(calc(50vw - 50%), -120%, 0);
+        }
       }
 
       @keyframes sleigh-bob {
         from { translate: 0 -2px; }
         to { translate: 0 4px; }
+      }
+
+      .snowfall {
+        position: fixed;
+        z-index: 5;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .snowfall::before,
+      .snowfall::after {
+        position: absolute;
+        inset: -180px 0 0;
+        background-repeat: repeat;
+        content: "";
+        will-change: transform;
+      }
+
+      .snowfall::before {
+        opacity: .7;
+        background-image:
+          radial-gradient(2px 2px at 24px 35px, rgba(226, 247, 255, .85) 98%, transparent),
+          radial-gradient(1.5px 1.5px at 105px 110px, rgba(193, 231, 250, .75) 98%, transparent),
+          radial-gradient(2px 2px at 160px 70px, rgba(226, 247, 255, .7) 98%, transparent);
+        background-size: 190px 190px;
+        animation: snow-fall 12s linear infinite;
+      }
+
+      .snowfall::after {
+        opacity: .48;
+        background-image:
+          radial-gradient(3px 3px at 48px 80px, rgba(226, 247, 255, .7) 98%, transparent),
+          radial-gradient(2px 2px at 140px 150px, rgba(193, 231, 250, .65) 98%, transparent);
+        background-size: 270px 270px;
+        animation: snow-fall 19s linear -7s infinite;
+      }
+
+      @keyframes snow-fall {
+        from { transform: translate3d(-12px, -180px, 0); }
+        to { transform: translate3d(18px, 100vh, 0); }
       }
 
       .header-inner {
@@ -478,55 +530,6 @@
         flex: 0 0 auto;
       }
 
-      .santa-flight {
-        position: fixed;
-        z-index: 6;
-        top: clamp(86px, 13vh, 150px);
-        left: 0;
-        width: clamp(220px, 29vw, 390px);
-        pointer-events: none;
-        opacity: 0;
-        filter: drop-shadow(0 5px 7px rgba(7, 20, 38, .32));
-        transform: translateX(-110%);
-        animation: santa-fly-across 16s ease-in-out 0.45s 1 forwards;
-      }
-
-      .santa-flight svg {
-        width: 100%;
-        height: auto;
-        overflow: visible;
-        animation: santa-bob 1.8s ease-in-out 0.45s 9 alternate;
-        transform-origin: center;
-      }
-
-      .santa-silhouette {
-        fill: rgba(7, 20, 38, .78);
-      }
-
-      @keyframes santa-fly-across {
-        0% {
-          opacity: 0;
-          transform: translateX(-110%);
-        }
-        6%,
-        94% {
-          opacity: .82;
-        }
-        100% {
-          opacity: 0;
-          transform: translateX(calc(100vw + 110%));
-        }
-      }
-
-      @keyframes santa-bob {
-        from {
-          transform: translateY(-4px) rotate(-.4deg);
-        }
-        to {
-          transform: translateY(5px) rotate(.5deg);
-        }
-      }
-
       .step {
         display: flex;
         gap: 15px;
@@ -882,63 +885,15 @@
           transition-duration: .01ms !important;
         }
 
-        .santa-flight,
-        .santa-flight svg {
-          animation: none !important;
-        }
-
-        .sleigh-flyby {
+        .sleigh-flyby,
+        .snowfall {
           display: none;
         }
       }
     </style>
   </head>
   <body>
-    <div class="santa-flight" aria-hidden="true">
-      <svg viewBox="0 0 390 112" role="presentation">
-        <g class="santa-silhouette">
-          <!-- Sleigh -->
-          <path d="M47 82c13 0 31-2 46-8l15-8c5-3 10 2 7 7l-10 15c-5 8-14 13-24 13H49c-11 0-18-9-13-19Z"/>
-          <path d="M48 105c25 5 55 5 82-4 8-3 15-8 21-14l-3 10c-6 8-15 14-25 17-24 7-49 7-75 1-9-2-9-12 0-10Z"/>
-          <path d="M51 82c14 2 31-2 45-8l9-4-4 11H63c-5 0-9 1-12 1Z"/>
-
-          <!-- Santa -->
-          <circle cx="81" cy="45" r="10"/>
-          <path d="M66 54c8-5 23-4 31 2l10 26H58l8-28Z"/>
-          <path d="M88 45c7-5 14-3 19 1l-6 7c-4 3-10 1-13-2v-6Z"/>
-          <path d="M56 62c-7 4-10 11-9 18l10 2 8-15-9-5Z"/>
-          <circle cx="70" cy="37" r="12"/>
-          <path d="M59 34c3-10 18-14 25-5l-4 7c-6-4-13-3-21 1l-3-2Z"/>
-          <circle cx="84" cy="28" r="4"/>
-          <path d="M88 28c5 0 9 3 10 7l-12-2 2-5Z"/>
-
-          <!-- Reins -->
-          <path d="M105 61c43 2 82 5 119 2" fill="none" stroke="rgba(7,20,38,.78)" stroke-width="2"/>
-
-          <!-- Reindeer 1 -->
-          <g transform="translate(194 0)">
-            <path d="M7 70c10-5 27-5 36 2l9 9-5 8H8c-8 0-10-14-1-19Z"/>
-            <rect x="39" y="76" width="5" height="24" rx="2"/>
-            <rect x="14" y="82" width="5" height="18" rx="2"/>
-            <circle cx="4" cy="67" r="7"/>
-            <path d="M1 62c-5-5-8-10-7-16M4 62c-1-7 1-12 5-17M0 61c-8-1-12-4-15-9M7 62c7-5 10-10 10-16"
-                  fill="none" stroke="rgba(7,20,38,.78)" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="47" cy="77" r="3"/>
-          </g>
-
-          <!-- Reindeer 2 -->
-          <g transform="translate(278 7)">
-            <path d="M7 70c10-5 27-5 36 2l9 9-5 8H8c-8 0-10-14-1-19Z"/>
-            <rect x="39" y="76" width="5" height="24" rx="2"/>
-            <rect x="14" y="82" width="5" height="18" rx="2"/>
-            <circle cx="4" cy="67" r="7"/>
-            <path d="M1 62c-5-5-8-10-7-16M4 62c-1-7 1-12 5-17M0 61c-8-1-12-4-15-9M7 62c7-5 10-10 10-16"
-                  fill="none" stroke="rgba(7,20,38,.78)" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="47" cy="77" r="3"/>
-          </g>
-        </g>
-      </svg>
-    </div>
+    <div class="snowfall" aria-hidden="true"></div>
     <div class="sleigh-flyby" aria-hidden="true">
       <svg viewBox="0 0 440 120" fill="currentColor">
         <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -1139,7 +1094,8 @@
     <script>
       try {
         if (sessionStorage.getItem("eternal-flames-santa-seen") === "1") {
-          document.querySelector(".santa-flight")?.remove();
+          document.querySelector(".sleigh-flyby")?.remove();
+          document.querySelector(".snowfall")?.remove();
         } else {
           sessionStorage.setItem("eternal-flames-santa-seen", "1");
         }
