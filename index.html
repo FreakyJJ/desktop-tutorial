@@ -422,6 +422,33 @@
         margin-top: 32px;
       }
 
+      .contact-callout {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-top: 38px;
+        padding: 22px 24px;
+        border: 1px solid rgba(255, 123, 55, .22);
+        border-radius: var(--radius);
+        background: rgba(255, 123, 55, .06);
+      }
+
+      .contact-callout h3 {
+        margin: 0 0 4px;
+        font-size: 1.08rem;
+      }
+
+      .contact-callout p {
+        margin: 0;
+        color: var(--muted);
+        font-size: .87rem;
+      }
+
+      .contact-callout .button {
+        flex: 0 0 auto;
+      }
+
       .step {
         display: flex;
         gap: 15px;
@@ -734,6 +761,15 @@
           padding: 58px 0;
         }
 
+        .contact-callout {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .contact-callout .button {
+          width: 100%;
+        }
+
         .footer-inner {
           align-items: flex-start;
           flex-direction: column;
@@ -860,6 +896,15 @@
                 <p>Prepare your message, copy it, then paste it into our Discord to reach us.</p>
               </div>
             </article>
+          </div>
+          <div class="contact-callout">
+            <div>
+              <h3>Contact me on Discord</h3>
+              <p>Join the server and send your request directly.</p>
+            </div>
+            <a class="button button-primary" data-discord-link href="https://discord.gg/Wq9ejUPk3q" target="_blank" rel="noopener noreferrer">
+              Open Discord
+            </a>
           </div>
         </div>
       </section>
