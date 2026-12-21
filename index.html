@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#11100f">
+    <meta name="theme-color" content="#0d1117">
     <meta name="description" content="Need a hand with your next big goal? Explore Eternal Flames services and send us your request on Discord.">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="icon.svg">
@@ -15,14 +15,14 @@
     <style>
       :root {
         color-scheme: dark;
-        --bg: #11100f;
-        --surface: #191715;
-        --surface-raised: #201d1a;
-        --text: #f5f0e9;
-        --muted: #aaa198;
+        --bg: #0d1117;
+        --surface: #151c24;
+        --surface-raised: #1b2530;
+        --text: #edf7ff;
+        --muted: #9fb0be;
         --line: rgba(255, 255, 255, .09);
-        --ember: #ff7b37;
-        --ember-light: #ffb16e;
+        --ember: #67b7ff;
+        --ember-light: #c4efff;
         --green: #b6e2b4;
         --radius: 18px;
       }
@@ -42,7 +42,7 @@
         min-width: 320px;
         margin: 0;
         background:
-          radial-gradient(ellipse at 75% 4%, rgba(147, 54, 22, .17), transparent 34rem),
+          radial-gradient(ellipse at 75% 4%, rgba(58, 120, 168, .19), transparent 34rem),
           var(--bg);
         color: var(--text);
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -85,7 +85,7 @@
         z-index: 5;
         top: 0;
         border-bottom: 1px solid var(--line);
-        background: rgba(17, 16, 15, .84);
+        background: rgba(13, 17, 23, .84);
         backdrop-filter: blur(16px);
       }
 
@@ -111,9 +111,9 @@
         width: 36px;
         height: 36px;
         place-items: center;
-        border: 1px solid rgba(255, 123, 55, .28);
+        border: 1px solid rgba(103, 183, 255, .28);
         border-radius: 12px;
-        background: rgba(255, 123, 55, .1);
+        background: rgba(103, 183, 255, .1);
         color: var(--ember-light);
       }
 
@@ -154,13 +154,13 @@
       }
 
       .button-primary {
-        background: linear-gradient(135deg, #ff9654, #ff6d2e);
-        box-shadow: 0 8px 26px rgba(255, 109, 46, .18);
-        color: #21130d;
+        background: linear-gradient(135deg, #78c8ff, #4a9fe7);
+        box-shadow: 0 8px 26px rgba(74, 159, 231, .22);
+        color: #071521;
       }
 
       .button-primary:hover {
-        background: linear-gradient(135deg, #ffab71, #ff7c42);
+        background: linear-gradient(135deg, #a8dcff, #67b7ff);
       }
 
       .button-secondary {
@@ -192,9 +192,9 @@
         right: -12%;
         width: min(48vw, 580px);
         aspect-ratio: 1;
-        border: 1px solid rgba(255, 132, 71, .12);
+        border: 1px solid rgba(103, 183, 255, .14);
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(255, 119, 53, .13), rgba(255, 119, 53, .025) 46%, transparent 70%);
+        background: radial-gradient(circle, rgba(103, 183, 255, .16), rgba(103, 183, 255, .035) 46%, transparent 70%);
         content: "";
         pointer-events: none;
       }
@@ -332,8 +332,8 @@
 
       .service-card:hover {
         transform: translateY(-3px);
-        border-color: rgba(255, 143, 83, .36);
-        background: linear-gradient(145deg, rgba(255, 123, 55, .08), rgba(255, 255, 255, .02));
+        border-color: rgba(103, 183, 255, .36);
+        background: linear-gradient(145deg, rgba(103, 183, 255, .08), rgba(255, 255, 255, .02));
       }
 
       .service-meta {
@@ -348,9 +348,9 @@
         width: 43px;
         height: 43px;
         place-items: center;
-        border: 1px solid rgba(255, 123, 55, .19);
+        border: 1px solid rgba(103, 183, 255, .19);
         border-radius: 13px;
-        background: rgba(255, 123, 55, .08);
+        background: rgba(103, 183, 255, .08);
         color: var(--ember-light);
       }
 
@@ -429,9 +429,9 @@
         gap: 24px;
         margin-top: 38px;
         padding: 22px 24px;
-        border: 1px solid rgba(255, 123, 55, .22);
+        border: 1px solid rgba(103, 183, 255, .22);
         border-radius: var(--radius);
-        background: rgba(255, 123, 55, .06);
+        background: rgba(103, 183, 255, .06);
       }
 
       .contact-callout h3 {
@@ -460,9 +460,9 @@
         height: 35px;
         flex: 0 0 auto;
         place-items: center;
-        border: 1px solid rgba(255, 123, 55, .28);
+        border: 1px solid rgba(103, 183, 255, .28);
         border-radius: 11px;
-        background: rgba(255, 123, 55, .08);
+        background: rgba(103, 183, 255, .08);
         color: var(--ember-light);
         font-size: .84rem;
         font-weight: 800;
@@ -522,7 +522,7 @@
         padding: 27px;
         border: 1px solid rgba(255, 255, 255, .12);
         border-radius: 20px;
-        background: #191715;
+        background: #151c24;
         box-shadow: 0 24px 80px rgba(0, 0, 0, .48);
       }
 
@@ -589,7 +589,7 @@
       }
 
       .field label {
-        color: #e7e0d8;
+        color: #dcecf7;
         font-size: .83rem;
         font-weight: 700;
       }
@@ -601,7 +601,7 @@
         width: 100%;
         border: 1px solid rgba(255, 255, 255, .12);
         border-radius: 11px;
-        background: #11100f;
+        background: #0d1117;
         color: var(--text);
       }
 
@@ -620,7 +620,7 @@
 
       .field input::placeholder,
       .field textarea::placeholder {
-        color: #766f68;
+        color: #8198aa;
       }
 
       .form-actions {
@@ -655,7 +655,7 @@
         display: block;
         min-height: 145px;
         margin-bottom: 11px;
-        color: #e9e2d9;
+        color: #dcecf7;
         font-size: .84rem;
         line-height: 1.5;
         white-space: pre-wrap;
